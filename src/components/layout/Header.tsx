@@ -1,4 +1,5 @@
 import React from 'react';
+import { useRouter } from 'next/navigation';
 
 interface HeaderProps {
   title?: string;
@@ -21,6 +22,22 @@ const Header: React.FC<HeaderProps> = ({
   variant = 'page',
   className = '',
 }) => {
+  const router = useRouter();
+  
+  const handleBackClick = () => {
+    if (onBackClick) {
+      // Jika ada custom handler, gunakan itu
+      onBackClick();
+    } else if (showBackButton) {
+      // Default behavior: cek history dan kembali
+      if (window.history.length > 1) {
+        router.back();
+      } else {
+        // Jika tidak ada history, redirect ke dashboard
+        router.push('/dashboard');
+      }
+    }
+  };
   const heightClasses = {
     hero: 'h-96',
     page: 'h-32',
@@ -49,7 +66,7 @@ const Header: React.FC<HeaderProps> = ({
           <div className="flex items-center space-x-3">
             {showBackButton && (
               <button 
-                onClick={onBackClick}
+                onClick={handleBackClick}
                 className="text-white text-xl hover:text-white/80 transition-colors duration-200"
               >
                 ←

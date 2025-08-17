@@ -215,3 +215,119 @@ export interface VerifyOTPResponse {
     token_type: string
   }
 }
+
+// Events API interfaces
+export interface Event {
+  id: number
+  title: string
+  description: string
+  featured_image?: string
+  start_date: string
+  end_date: string
+  location: string
+  documentation_desc?: string
+  status: string
+  requires_registration: boolean
+  max_participants?: number
+  current_participants: number
+  registration_opens_at?: string
+  registration_closes_at?: string
+  created_by: number
+  creator: {
+    id: number
+    name: string
+  }
+  gallery_count: number
+  is_featured?: boolean
+  created_at: string
+  updated_at: string
+}
+
+export interface EventWithDocumentation extends Event {
+  participants_count: number
+  registration_status: string
+  can_register: boolean
+  documentation_summary: {
+    total_files: number
+    photos: number
+    videos: number
+    documents: number
+  }
+  has_documentation: boolean
+}
+
+export interface EventsResponse {
+  success: boolean
+  data: Event[]
+  pagination: {
+    current_page: number
+    last_page: number
+    per_page: number
+    total: number
+  }
+}
+
+export interface FeaturedEventsResponse {
+  success: boolean
+  data: Event[]
+}
+
+export interface EventWithDocumentationResponse {
+  success: boolean
+  data: EventWithDocumentation[]
+  pagination: {
+    current_page: number
+    last_page: number
+    per_page: number
+    total: number
+  }
+}
+
+// Events API methods
+export const eventsApi = {
+  // Get all events with filters
+  async getEvents(params?: {
+    status?: 'upcoming' | 'today' | 'past' | 'registration_open' | 'event_closed' | 'published'
+    date_from?: string
+    date_to?: string
+    search?: string
+    per_page?: number
+    page?: number
+  }): Promise<EventsResponse> {
+    const queryParams = new URLSearchParams()
+    if (params?.status) queryParams.append('status', params.status)
+    if (params?.date_from) queryParams.append('date_from', params.date_from)
+    if (params?.date_to) queryParams.append('date_to', params.date_to)
+    if (params?.search) queryParams.append('search', params.search)
+    if (params?.per_page) queryParams.append('per_page', params.per_page.toString())
+    if (params?.page) queryParams.append('page', params.page.toString())
+
+    const url = `/api/events${queryParams.toString() ? `?${queryParams.toString()}` : ''}`
+    return apiClient.get<EventsResponse>(url)
+  },
+
+  // Get upcoming events
+  async getUpcomingEvents(): Promise<FeaturedEventsResponse> {
+    return apiClient.get<FeaturedEventsResponse>('/api/events/upcoming')
+  },
+
+  // Get featured events
+  async getFeaturedEvents(): Promise<FeaturedEventsResponse> {
+    return apiClient.get<FeaturedEventsResponse>('/api/events/featured')
+  },
+
+  // Get events with documentation
+  async getEventsWithDocumentation(params?: {
+    doc_type?: 'photo' | 'video' | 'document'
+    per_page?: number
+    page?: number
+  }): Promise<EventWithDocumentationResponse> {
+    const queryParams = new URLSearchParams()
+    if (params?.doc_type) queryParams.append('doc_type', params.doc_type)
+    if (params?.per_page) queryParams.append('per_page', params.per_page.toString())
+    if (params?.page) queryParams.append('page', params.page.toString())
+
+    const url = `/api/events/with-documentation${queryParams.toString() ? `?${queryParams.toString()}` : ''}`
+    return apiClient.get<EventWithDocumentationResponse>(url)
+  }
+}

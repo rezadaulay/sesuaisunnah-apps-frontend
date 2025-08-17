@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import React from 'react';
 
 export default function HomePage() {
@@ -47,7 +48,7 @@ export default function HomePage() {
           
           <div className="space-y-6">
             {/* Feature 1: Events */}
-            <div className="bg-white rounded-3xl p-6 shadow-soft hover:shadow-medium transition-all duration-300">
+            <Link href="/events" className="block bg-white rounded-3xl p-6 shadow-soft hover:shadow-medium transition-all duration-300">
               <div className="flex items-start space-x-4">
                 <div className="w-16 h-16 bg-gradient-secondary rounded-2xl flex items-center justify-center flex-shrink-0">
                 <i className="fas fa-calendar-alt text-white text-2xl"></i>
@@ -59,7 +60,7 @@ export default function HomePage() {
                   </p>
                 </div>
               </div>
-            </div>
+            </Link>
             
             {/* Feature 2: E-books */}
             <div className="bg-white rounded-3xl p-6 shadow-soft hover:shadow-medium transition-all duration-300">
@@ -180,11 +181,11 @@ export default function HomePage() {
             </p>
             
             <div className="flex space-x-4 justify-center">
-              <a href="/register" className="bg-white text-primary font-semibold px-8 py-4 rounded-2xl hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 shadow-glow">
+              <a href="/register" className="bg-white text-primary-600 font-semibold px-8 py-4 rounded-2xl hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 shadow-glow">
                 <i className="fas fa-user-plus mr-2"></i>
                 Daftar Gratis
               </a>
-              <a href="/login" className="border-2 border-white text-white font-semibold px-8 py-4 rounded-2xl hover:bg-white hover:text-primary transition-all duration-300 transform hover:scale-105">
+              <a href="/login" className="border-2 border-white text-white font-semibold px-8 py-4 rounded-2xl hover:bg-white hover:text-primary-600 transition-all duration-300 transform hover:scale-105">
                 <i className="fas fa-sign-in-alt mr-2"></i>
                 Masuk
               </a>
