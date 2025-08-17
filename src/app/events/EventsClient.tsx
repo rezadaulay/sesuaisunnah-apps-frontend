@@ -180,7 +180,7 @@ export default function EventsClient({ featuredEvents, events, eventsWithDocs }:
                       <span><i className="fas fa-users mr-1"></i> {event.current_participants}/{event.max_participants || '∞'} peserta</span>
                     </div>
                     <a 
-                      href={`/events/${event.id}`} 
+                      href={`/events/${event.slug}`} 
                       className="bg-white text-secondary-600 border border-white hover:bg-gray-100 px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200"
                     >
                       Daftar
@@ -213,7 +213,7 @@ export default function EventsClient({ featuredEvents, events, eventsWithDocs }:
                         <i className="fas fa-camera mr-1"></i> {event.documentation_summary.total_files} Media
                       </div>
                       <a 
-                        href={`/events/${event.id}`} 
+                        href={`/events/${event.slug}`} 
                         className="text-accent-600 hover:text-accent-700 text-sm font-medium"
                       >
                         Lihat Dokumentasi →
@@ -271,7 +271,7 @@ export default function EventsClient({ featuredEvents, events, eventsWithDocs }:
                       </div>
                       
                       <div className="flex space-x-2">
-                        <a href={`/events/${event.id}`} className="flex-1 bg-white text-primary border-2 border-primary-500 px-4 py-2 rounded-xl font-medium hover:bg-primary-50 transition-all duration-200 text-center flex items-center justify-center">
+                        <a href={`/events/${event.slug}`} className="flex-1 bg-white text-primary border-2 border-primary-500 px-4 py-2 rounded-xl font-medium hover:bg-primary-50 transition-all duration-200 text-center flex items-center justify-center">
                           Detail
                         </a>
                         {(() => {
@@ -283,7 +283,7 @@ export default function EventsClient({ featuredEvents, events, eventsWithDocs }:
                             );
                           }
                           return (
-                            <a href={`/events/${event.id}/register`} className="flex-1 bg-gradient-secondary text-white px-4 py-2 rounded-xl font-medium hover:bg-secondary-600 transition-all duration-200 text-center flex items-center justify-center">
+                            <a href={`/events/${event.slug}/register`} className="flex-1 bg-gradient-secondary text-white px-4 py-2 rounded-xl font-medium hover:bg-secondary-600 transition-all duration-200 text-center flex items-center justify-center">
                               {status.text}
                             </a>
                           );

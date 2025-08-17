@@ -220,6 +220,7 @@ export interface VerifyOTPResponse {
 export interface Event {
   id: number
   title: string
+  slug: string
   description: string
   featured_image?: string
   start_date: string
@@ -329,5 +330,15 @@ export const eventsApi = {
 
     const url = `/api/events/with-documentation${queryParams.toString() ? `?${queryParams.toString()}` : ''}`
     return apiClient.get<EventWithDocumentationResponse>(url)
+  },
+
+  // Get single event by ID
+  async getEvent(id: number): Promise<{ success: boolean; data: Event }> {
+    return apiClient.get<{ success: boolean; data: Event }>(`/api/events/${id}`)
+  },
+
+  // Get single event by slug
+  async getEventBySlug(slug: string): Promise<{ success: boolean; data: Event }> {
+    return apiClient.get<{ success: boolean; data: Event }>(`/api/events/${slug}`)
   }
 }
