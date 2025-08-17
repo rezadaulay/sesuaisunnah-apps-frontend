@@ -15,6 +15,7 @@ export default function LoginPage() {
   const [countryCode, setCountryCode] = useState('62'); // Default Indonesia
   const [otp, setOtp] = useState('');
   const [countdown, setCountdown] = useState(0);
+  const [isPhoneNotFound, setIsPhoneNotFound] = useState(false);
   
   // Check for error message and phone number from URL params (e.g., from register page)
   useEffect(() => {
@@ -60,24 +61,31 @@ export default function LoginPage() {
       formattedPhone = phone.substring(1);
     }
 
-    try {
-      // First check user status
-      const userStatus = await checkUserStatus(formattedPhone, countryCode);
-      
-      if (userStatus.user_status === 'new') {
-        // User not found, redirect to register
-        window.location.href = `/register?phone=${formattedPhone}&country_code=${countryCode}`;
-        return;
-      }
-      
-      // User exists, send OTP
-      const result = await sendOTP(formattedPhone, countryCode);
-      setCountdown(result.data.expires_in);
-      setStep('otp');
-    } catch (error: unknown) {
-      const errorMessage = error instanceof Error ? error.message : 'Gagal mengirim OTP. Silakan coba lagi.';
-      setError(errorMessage);
-    }
+               try {
+             // First check user status
+             const userStatus = await checkUserStatus(formattedPhone, countryCode);
+             
+             if (userStatus.user_status === 'new') {
+               // User not found, show error with registration link
+               setError(`Nomor WhatsApp tidak ditemukan, ingin mendaftarkan akun anda ?`);
+               setIsPhoneNotFound(true);
+               // Store phone and country code for registration link
+               setPhone(formattedPhone);
+               setCountryCode(countryCode);
+               return;
+             }
+             
+             // User exists, send OTP
+             const result = await sendOTP(formattedPhone, countryCode);
+             setCountdown(result.data.expires_in);
+             setStep('otp');
+             // Clear any previous errors
+             setError('');
+             setIsPhoneNotFound(false);
+           } catch (error: unknown) {
+             const errorMessage = error instanceof Error ? error.message : 'Gagal mengirim OTP. Silakan coba lagi.';
+             setError(errorMessage);
+           }
   };
 
   const handleOTPSubmit = async (e: React.FormEvent) => {
@@ -125,7 +133,38 @@ export default function LoginPage() {
             {/* Error Display */}
                                {error && (
                      <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-sm">
-                       {error}
+                       <div className="space-y-3">
+                         <p className="font-medium">{error}</p>
+                         
+                         {/* Show registration link only when phone not found */}
+                         {isPhoneNotFound && (
+                           <div className="space-y-2">
+                             <div className="flex space-x-2">
+                               <button
+                                 type="button"
+                                 onClick={() => {
+                                   setError('');
+                                   setPhone('');
+                                   setCountryCode('62');
+                                   setIsPhoneNotFound(false);
+                                 }}
+                                 className="px-3 py-1 text-xs bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors duration-200"
+                               >
+                                 🔍 Coba Lagi
+                               </button>
+                               <a
+                                 href={`/register?phone=${phone}&country_code=${countryCode}`}
+                                 className="px-3 py-1 text-xs bg-primary-100 text-primary-700 rounded-lg hover:bg-primary-200 transition-colors duration-200"
+                               >
+                                 📝 Daftar Sekarang
+                               </a>
+                             </div>
+                             <p className="text-xs text-gray-600">
+                               Atau daftar dengan nomor ini: <a href={`/register?phone=${phone}&country_code=${countryCode}`} className="text-primary-600 hover:text-primary-700 underline">Daftar Akun Baru</a>
+                             </p>
+                           </div>
+                         )}
+                       </div>
                      </div>
                    )}
                    
