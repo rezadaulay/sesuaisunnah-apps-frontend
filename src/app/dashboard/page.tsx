@@ -1,9 +1,17 @@
+'use client';
+
 import React from 'react';
 import Header from '@/components/layout/Header';
-import Card from '@/components/ui/Card';
-import Button from '@/components/ui/Button';
+import ProtectedRoute from '@/components/auth/ProtectedRoute';
+import { useAuth } from '@/contexts/AuthContext';
 
-export default function DashboardPage() {
+function DashboardContent() {
+  const { user, logout } = useAuth();
+
+  const handleLogout = async () => {
+    await logout();
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary-50 to-secondary-50">
       {/* App Container */}
@@ -12,7 +20,7 @@ export default function DashboardPage() {
         {/* Header */}
         <Header
           variant="dashboard"
-          title="Ahmad Fauzi"
+          title={user?.name || 'User'}
           subtitle="Member sejak Januari 2024"
           showLogo={true}
           rightAction={
@@ -20,8 +28,12 @@ export default function DashboardPage() {
               <button className="text-white/80 hover:text-white transition-colors duration-200">
                 <i className="fas fa-bell text-xl"></i>
               </button>
-              <button className="text-white/80 hover:text-white transition-colors duration-200">
-                <i className="fas fa-cog text-xl"></i>
+              <button 
+                onClick={handleLogout}
+                className="text-white/80 hover:text-white transition-colors duration-200"
+                title="Logout"
+              >
+                <i className="fas fa-sign-out-alt text-xl"></i>
               </button>
             </>
           }
@@ -96,7 +108,7 @@ export default function DashboardPage() {
                   <i className="fas fa-calendar-check text-secondary-600"></i>
                 </div>
                 <div className="flex-1">
-                  <p className="font-medium text-gray-800">Event "Kajian Ramadhan"</p>
+                  <p className="font-medium text-gray-800">Event &ldquo;Kajian Ramadhan&rdquo;</p>
                   <p className="text-sm text-gray-500">Terdaftar 2 hari yang lalu</p>
                 </div>
                 <span className="text-xs bg-secondary-100 text-secondary-600 px-2 py-1 rounded-full">Terdaftar</span>
@@ -109,7 +121,7 @@ export default function DashboardPage() {
                   <i className="fas fa-book-open text-primary-600"></i>
                 </div>
                 <div className="flex-1">
-                  <p className="font-medium text-gray-800">E-book "Aqidah Ahlus Sunnah"</p>
+                  <p className="font-medium text-gray-800">E-book &ldquo;Aqidah Ahlus Sunnah&rdquo;</p>
                   <p className="text-sm text-gray-500">Selesai dibaca kemarin</p>
                 </div>
                 <span className="text-xs bg-primary-100 text-primary-600 px-2 py-1 rounded-full">Selesai</span>
@@ -139,7 +151,7 @@ export default function DashboardPage() {
               <div className="flex items-start justify-between">
                 <div>
                   <h3 className="font-semibold text-gray-800">Kajian Rutin Ahad Pagi</h3>
-                  <p className="text-sm text-gray-600">Tema: "Keutamaan Shalat Berjamaah"</p>
+                  <p className="text-sm text-gray-600">Tema: &ldquo;Keutamaan Shalat Berjamaah&rdquo;</p>
                 </div>
                 <span className="text-xs bg-primary-100 text-primary-600 px-2 py-1 rounded-full">Minggu ini</span>
               </div>
@@ -185,5 +197,13 @@ export default function DashboardPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function DashboardPage() {
+  return (
+    <ProtectedRoute>
+      <DashboardContent />
+    </ProtectedRoute>
   );
 }

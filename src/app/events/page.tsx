@@ -1,7 +1,7 @@
+'use client';
+
 import React, { useState } from 'react';
 import Header from '@/components/layout/Header';
-import Card from '@/components/ui/Card';
-import Button from '@/components/ui/Button';
 
 export default function EventsPage() {
   const [selectedCategory, setSelectedCategory] = useState('Semua');
@@ -144,12 +144,15 @@ export default function EventsPage() {
                   
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-4 text-sm">
-                      <span><FaMapMarkerAlt className="mr-1" /> {event.location}</span>
-                      <span><FaUsers className="mr-1" /> {event.participants} peserta</span>
+                                      <span><i className="fas fa-map-marker-alt mr-1"></i> {event.location}</span>
+                <span><i className="fas fa-users mr-1"></i> {event.participants} peserta</span>
                     </div>
-                    <Button variant="outline" size="sm" href={`/events/${event.id}`} className="bg-white text-secondary-600 border-white hover:bg-gray-100">
+                    <a 
+                      href={`/events/${event.id}`} 
+                      className="bg-white text-secondary-600 border border-white hover:bg-gray-100 px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200"
+                    >
                       Daftar
-                    </Button>
+                    </a>
                   </div>
                 </div>
               </div>

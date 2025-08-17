@@ -3,6 +3,8 @@ import "./globals.css";
 import Navigation from "@/components/layout/Navigation";
 import Script from "next/script";
 import { Inter } from "next/font/google";
+import { AuthProvider } from "@/contexts/AuthContext";
+import AuthErrorBoundary from "@/components/auth/AuthErrorBoundary";
 
 export const metadata: Metadata = {
   title: "Sesuaisunnah.com - Platform Digital Islami",
@@ -25,8 +27,12 @@ export default function RootLayout({
   return (
     <html lang="id" data-theme="islamic">
       <body className={`antialiased ${inter.variable}`}>
-        {children}
-        <Navigation />
+        <AuthErrorBoundary>
+          <AuthProvider>
+            {children}
+            <Navigation />
+          </AuthProvider>
+        </AuthErrorBoundary>
         <Script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" />
       </body>
     </html>
