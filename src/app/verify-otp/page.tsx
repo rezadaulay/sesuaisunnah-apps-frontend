@@ -185,10 +185,10 @@ function VerifyOTPContent() {
                 variant="primary"
                 size="lg"
                 className="w-full"
-                icon={isLoading ? "fas fa-spinner fa-spin" : "fas fa-check"}
+                // icon={isLoading ? "fas fa-spinner fa-spin" : "fas fa-check"}
                 disabled={isLoading}
               >
-                {isLoading ? 'Memverifikasi...' : 'Verifikasi OTP'}
+                {isLoading ? 'Loading...' : 'Verifikasi OTP'}
               </Button>
 
               {/* Resend OTP */}

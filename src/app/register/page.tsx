@@ -211,10 +211,10 @@ export default function RegisterPage() {
                 variant="primary"
                 size="lg"
                 className="w-full"
-                icon={isLoading ? "fas fa-spinner fa-spin" : "fas fa-user-plus"}
+                // icon={isLoading ? "fas fa-spinner fa-spin" : "fas fa-user-plus"}
                 disabled={isLoading}
               >
-                {isLoading ? 'Memproses...' : 'Daftar Sekarang'}
+                {isLoading ? 'Loading...' : 'Daftar Sekarang'}
               </Button>
             </form>
           </Card>

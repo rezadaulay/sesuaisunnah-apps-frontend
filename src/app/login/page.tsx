@@ -139,7 +139,7 @@ export default function LoginPage() {
                          {/* Show registration link only when phone not found */}
                          {isPhoneNotFound && (
                            <div className="space-y-2">
-                             <div className="flex space-x-2">
+                             {/* <div className="flex space-x-2">
                                <button
                                  type="button"
                                  onClick={() => {
@@ -158,9 +158,9 @@ export default function LoginPage() {
                                >
                                  📝 Daftar Sekarang
                                </a>
-                             </div>
+                             </div> */}
                              <p className="text-xs text-gray-600">
-                               Atau daftar dengan nomor ini: <a href={`/register?phone=${phone}&country_code=${countryCode}`} className="text-primary-600 hover:text-primary-700 underline">Daftar Akun Baru</a>
+                               Daftar dengan nomor ini: <a href={`/register?phone=${phone}&country_code=${countryCode}`} className="text-primary-600 hover:text-primary-700 underline">Daftar Akun Baru</a>
                              </p>
                            </div>
                          )}
@@ -236,10 +236,10 @@ export default function LoginPage() {
                   variant="primary"
                   size="lg"
                   className="w-full"
-                  icon={isLoading ? "fas fa-spinner fa-spin" : "fas fa-paper-plane"}
+                  // icon={isLoading ? "fas fa-spinner fa-spin" : "fas fa-paper-plane"}
                   disabled={isLoading}
                 >
-                  {isLoading ? 'Mengirim OTP...' : 'Kirim OTP'}
+                  {isLoading ? 'Loading ...' : 'Kirim OTP'}
                 </Button>
               </form>
             ) : (

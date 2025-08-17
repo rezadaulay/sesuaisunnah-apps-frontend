@@ -52,30 +52,18 @@ const Navigation = () => {
               </span>
             </div>
           ) : (
-            <div className="flex flex-col items-center space-y-1">
-              <Link
-                href="/login"
-                className={`flex flex-col items-center py-1 px-2 rounded-lg transition-all duration-200 ${
-                  pathname === '/login'
-                    ? 'text-primary-600 bg-primary-50'
-                    : 'text-gray-400 hover:text-gray-600 hover:bg-gray-50'
-                }`}
-              >
-                <i className="fas fa-sign-in-alt text-sm"></i>
-                <span className="text-xs font-medium">Login</span>
-              </Link>
-              <Link
-                href="/register"
-                className={`flex flex-col items-center py-1 px-2 rounded-lg transition-all duration-200 ${
-                  pathname === '/register'
-                    ? 'text-primary-600 bg-primary-50'
-                    : 'text-gray-400 hover:text-gray-600 hover:bg-gray-50'
-                }`}
-              >
-                <i className="fas fa-user-plus text-sm"></i>
-                <span className="text-xs font-medium">Daftar</span>
-              </Link>
-            </div>
+
+            <Link
+              href="/login"
+              className={`flex flex-col items-center py-2 px-3 rounded-lg transition-all duration-200 ${
+                pathname === '/login'
+                  ? 'text-primary-600 bg-primary-50'
+                  : 'text-gray-400 hover:text-gray-600 hover:bg-gray-50'
+              }`}
+            >
+              <i className={`fas fa-user text-lg`}></i>
+              <span className="text-xs mt-1 font-medium">Akun</span>
+            </Link>
           )}
         </div>
       </div>
