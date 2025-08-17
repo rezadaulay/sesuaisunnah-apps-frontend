@@ -1,57 +1,43 @@
 import React from 'react';
-import Header from '@/components/layout/Header';
-import Card from '@/components/ui/Card';
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-50 to-secondary-50">
+    <div className="bg-gradient-to-br from-primary-50 to-secondary-50 min-h-screen font-sans">
       {/* App Container */}
       <div className="max-w-md mx-auto bg-white min-h-screen shadow-lg relative overflow-hidden">
         
         {/* Hero Section */}
-        <Header
-          variant="hero"
-          title="Platform Digital Islami"
-          subtitle="Bergabunglah dengan komunitas muslim untuk belajar, berbagi, dan berkontribusi dalam kebaikan"
-          showLogo={true}
-        />
-        
-        {/* CTA Buttons */}
-        <div className="px-6 -mt-8 mb-8">
-          <div className="flex space-x-4 justify-center">
-            <a href="/login" className="bg-white text-primary-600 font-semibold px-8 py-4 rounded-2xl hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 shadow-glow">
-              <i className="fas fa-sign-in-alt mr-2"></i>
-              Masuk
-            </a>
-            <a href="/register" className="border-2 border-white text-white font-semibold px-8 py-4 rounded-2xl hover:bg-white hover:text-primary-600 transition-all duration-300 transform hover:scale-105">
-              <i className="fas fa-user-plus mr-2"></i>
-              Daftar
-            </a>
+        <div className="bg-gradient-primary relative h-96 rounded-b-3xl overflow-hidden">
+          {/* Background Pattern */}
+          <div className="absolute inset-0 opacity-10">
+            <div className="absolute top-8 right-8 w-40 h-40 bg-white rounded-full"></div>
+            <div className="absolute bottom-12 left-12 w-32 h-32 bg-white rounded-full"></div>
+            <div className="absolute top-1/2 left-1/4 w-24 h-24 bg-white rounded-full"></div>
           </div>
-        </div>
-        
-        {/* Quick Navigation */}
-        <div className="px-6 mb-8">
-          <div className="grid grid-cols-2 gap-4">
-            <a href="/dashboard" className="bg-gradient-primary text-white p-4 rounded-2xl shadow-medium hover:shadow-glow transition-all duration-300 transform hover:scale-105">
-              <div className="text-center">
-                <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-2">
-                  <i className="fas fa-home text-xl"></i>
-                </div>
-                <p className="font-semibold">Dashboard</p>
-                <p className="text-xs opacity-80">Lihat Aktivitas</p>
-              </div>
-            </a>
+          
+          {/* Hero Content */}
+          <div className="relative z-10 p-6 pt-16 text-center text-white">
+            {/* Logo */}
+            <div className="mb-8 flex justify-center">
+              <img src="/logo.png" alt="Logo" className="h-20 w-auto" />
+            </div>
             
-            <a href="/events" className="bg-gradient-secondary text-white p-4 rounded-2xl shadow-medium hover:shadow-glow-secondary transition-all duration-300 transform hover:scale-105">
-              <div className="text-center">
-                <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-2">
-                  <i className="fas fa-calendar-alt text-xl"></i>
-                </div>
-                <p className="font-semibold">Events</p>
-                <p className="text-xs opacity-80">Lihat & Daftar</p>
-              </div>
-            </a>
+            <h1 className="text-3xl font-bold mb-4">Platform Digital Islami</h1>
+            <p className="text-white/90 text-lg mb-8 leading-relaxed">
+              Bergabunglah dengan komunitas muslim untuk belajar, berbagi, dan berkontribusi dalam kebaikan
+            </p>
+            
+            {/* CTA Buttons */}
+            <div className="flex space-x-4 justify-center">
+              <a href="/login" className="bg-white text-blue-600 font-semibold px-8 py-4 rounded-2xl hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 shadow-glow">
+                <i className="fas fa-sign-in-alt mr-2"></i>
+                Masuk
+              </a>
+              <a href="/register" className="border-2 border-white text-white font-semibold px-8 py-4 rounded-2xl hover:bg-white hover:text-primary-600 transition-all duration-300 transform hover:scale-105">
+                <i className="fas fa-user-plus mr-2"></i>
+                Daftar
+              </a>
+            </div>
           </div>
         </div>
         
@@ -61,7 +47,7 @@ export default function HomePage() {
           
           <div className="space-y-6">
             {/* Feature 1: Events */}
-            <Card variant="feature">
+            <div className="bg-white rounded-3xl p-6 shadow-soft hover:shadow-medium transition-all duration-300">
               <div className="flex items-start space-x-4">
                 <div className="w-16 h-16 bg-gradient-primary rounded-2xl flex items-center justify-center flex-shrink-0">
                   <i className="fas fa-calendar-alt text-white text-2xl"></i>
@@ -73,10 +59,10 @@ export default function HomePage() {
                   </p>
                 </div>
               </div>
-            </Card>
+            </div>
             
             {/* Feature 2: E-books */}
-            <Card variant="feature">
+            <div className="bg-white rounded-3xl p-6 shadow-soft hover:shadow-medium transition-all duration-300">
               <div className="flex items-start space-x-4">
                 <div className="w-16 h-16 bg-gradient-secondary rounded-2xl flex items-center justify-center flex-shrink-0">
                   <i className="fas fa-book-open text-white text-2xl"></i>
@@ -88,10 +74,10 @@ export default function HomePage() {
                   </p>
                 </div>
               </div>
-            </Card>
+            </div>
             
             {/* Feature 3: Donation */}
-            <Card variant="feature">
+            <div className="bg-white rounded-3xl p-6 shadow-soft hover:shadow-medium transition-all duration-300">
               <div className="flex items-start space-x-4">
                 <div className="w-16 h-16 bg-gradient-accent rounded-2xl flex items-center justify-center flex-shrink-0">
                   <i className="fas fa-heart text-white text-2xl"></i>
@@ -103,10 +89,10 @@ export default function HomePage() {
                   </p>
                 </div>
               </div>
-            </Card>
+            </div>
             
             {/* Feature 4: Community */}
-            <Card variant="feature">
+            <div className="bg-white rounded-3xl p-6 shadow-soft hover:shadow-medium transition-all duration-300">
               <div className="flex items-start space-x-4">
                 <div className="w-16 h-16 bg-gradient-primary rounded-2xl flex items-center justify-center flex-shrink-0">
                   <i className="fas fa-users text-white text-2xl"></i>
@@ -118,7 +104,7 @@ export default function HomePage() {
                   </p>
                 </div>
               </div>
-            </Card>
+            </div>
           </div>
         </div>
         
@@ -153,10 +139,10 @@ export default function HomePage() {
           <h2 className="text-2xl font-bold text-gray-800 text-center mb-8">Apa Kata Mereka</h2>
           
           <div className="space-y-6">
-            <Card variant="testimonial">
+            <div className="bg-white rounded-3xl p-6 shadow-soft">
               <div className="flex items-center space-x-4 mb-4">
                 <div className="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center">
-                  <span className="text-primary-600 font-semibold">A</span>
+                  <i className="fas fa-user text-primary-600"></i>
                 </div>
                 <div>
                   <p className="font-semibold text-gray-800">Ahmad Fauzi</p>
@@ -166,12 +152,12 @@ export default function HomePage() {
               <p className="text-gray-600 italic">
                 &ldquo;Aplikasi ini sangat membantu saya dalam belajar agama. Event-event yang diselenggarakan berkualitas tinggi dan e-book yang tersedia sangat lengkap.&rdquo;
               </p>
-            </Card>
+            </div>
             
-            <Card variant="testimonial">
+            <div className="bg-white rounded-3xl p-6 shadow-soft">
               <div className="flex items-center space-x-4 mb-4">
                 <div className="w-12 h-12 bg-secondary-100 rounded-full flex items-center justify-center">
-                  <span className="text-secondary-600 font-semibold">F</span>
+                  <i className="fas fa-user text-secondary-600"></i>
                 </div>
                 <div>
                   <p className="font-semibold text-gray-800">Fatimah Zahra</p>
@@ -181,7 +167,7 @@ export default function HomePage() {
               <p className="text-gray-600 italic">
                 &ldquo;Baru bergabung 2 bulan lalu, sudah ikut 3 event dan baca 5 e-book. Interface yang user-friendly dan konten yang berkualitas.&rdquo;
               </p>
-            </Card>
+            </div>
           </div>
         </div>
         
@@ -194,11 +180,11 @@ export default function HomePage() {
             </p>
             
             <div className="flex space-x-4 justify-center">
-              <a href="/register" className="bg-white text-primary-600 font-semibold px-8 py-4 rounded-2xl hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 shadow-glow">
+              <a href="/register" className="bg-white text-blue-600 font-semibold px-8 py-4 rounded-2xl hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 shadow-glow">
                 <i className="fas fa-user-plus mr-2"></i>
                 Daftar Gratis
               </a>
-              <a href="/login" className="border-2 border-white text-white font-semibold px-8 py-4 rounded-2xl hover:bg-white hover:text-primary-600 transition-all duration-300 transform hover:scale-105">
+              <a href="/login" className="border-2 border-white text-white font-semibold px-8 py-4 rounded-2xl hover:bg-white hover:text-blue-600 transition-all duration-300 transform hover:scale-105">
                 <i className="fas fa-sign-in-alt mr-2"></i>
                 Masuk
               </a>
