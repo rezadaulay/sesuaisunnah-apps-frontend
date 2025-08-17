@@ -77,15 +77,17 @@ export default function EventsPage() {
           variant="page"
           title="Events"
           showBackButton={true}
-          rightAction={
-            <button className="text-white text-xl">
-              <i className="fas fa-search"></i>
-            </button>
-          }
+          // rightAction={
+          //   <button className="text-white text-xl">
+          //     <i className="fas fa-search"></i>
+          //   </button>
+          // }
         />
+
+        <div className='mt-5'></div>
         
         {/* Search Bar */}
-        <div className="px-6 -mt-6 mb-6">
+        {/* <div className="px-6 -mt-6 mb-6">
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
               <i className="fas fa-search text-gray-400"></i>
@@ -98,10 +100,10 @@ export default function EventsPage() {
               className="w-full pl-12 pr-4 py-4 bg-white rounded-2xl shadow-soft border-2 border-gray-100 focus:border-primary-500 focus:ring-4 focus:ring-primary-100 transition-all duration-300"
             />
           </div>
-        </div>
+        </div> */}
         
         {/* Category Filter */}
-        <div className="px-6 mb-6">
+        {/* <div className="px-6 mb-6 mt-2">
           <div className="flex space-x-3 overflow-x-auto pb-2">
             {categories.map((category) => (
               <button
@@ -110,19 +112,19 @@ export default function EventsPage() {
                 className={`px-6 py-3 rounded-2xl font-medium whitespace-nowrap transition-all duration-200 ${
                   selectedCategory === category
                     ? 'bg-primary-500 text-white shadow-glow'
-                    : 'bg-white text-gray-600 shadow-soft hover:bg-primary-50 hover:text-primary-600'
+                    : 'bg-white text-gray-600 shadow-soft hover:bg-primary-50 hover:text-primary'
                 }`}
               >
                 {category}
               </button>
             ))}
           </div>
-        </div>
+        </div> */}
         
         {/* Featured Event */}
         {filteredEvents.filter(e => e.featured).length > 0 && (
           <div className="px-6 mb-6">
-            <h2 className="text-lg font-semibold text-gray-800 mb-4">Event Unggulan</h2>
+            {/* <h2 className="text-lg font-semibold text-gray-800 mb-4">Event Unggulan</h2> */}
             {filteredEvents.filter(e => e.featured).map((event) => (
               <div key={event.id} className="bg-gradient-secondary rounded-3xl p-6 text-white relative overflow-hidden">
                 {/* Background Pattern */}
@@ -149,7 +151,7 @@ export default function EventsPage() {
                     </div>
                     <a 
                       href={`/events/${event.id}`} 
-                      className="bg-white text-secondary-600 border border-white hover:bg-gray-100 px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200"
+                      className="bg-white text-secondary border border-white hover:bg-gray-100 px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200"
                     >
                       Daftar
                     </a>
@@ -161,8 +163,8 @@ export default function EventsPage() {
         )}
         
         {/* All Events */}
-        <div className="px-6 mb-20">
-          <h2 className="text-lg font-semibold text-gray-800 mb-4">Semua Event</h2>
+        <div className="px-6 mb-7">
+          {/* <h2 className="text-lg font-semibold text-gray-800 mb-4">Semua Event</h2> */}
           <div className="space-y-4">
             {filteredEvents.filter(e => !e.featured).map((event) => (
               <div key={event.id} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow duration-200">
@@ -170,11 +172,11 @@ export default function EventsPage() {
                   <div className="flex items-start justify-between">
                     <div>
                       <h3 className="font-semibold text-gray-800">{event.title}</h3>
-                      <p className="text-sm text-gray-600">{event.description}</p>
+                      <p className="text-sm text-gray">{event.description}</p>
                     </div>
                     <span className={`text-xs px-2 py-1 rounded-full ${
-                      event.category === 'Kajian' ? 'bg-primary-100 text-primary-600' :
-                      event.category === 'Workshop' ? 'bg-secondary-100 text-secondary-600' :
+                      event.category === 'Kajian' ? 'bg-primary-100 text-primary' :
+                      event.category === 'Workshop' ? 'bg-secondary-100 text-secondary' :
                       event.category === 'Seminar' ? 'bg-accent-100 text-accent-600' :
                       'bg-gray-100 text-gray-600'
                     }`}>
@@ -193,10 +195,10 @@ export default function EventsPage() {
                   </div>
                   
                   <div className="flex space-x-2">
-                    <a href={`/events/${event.id}`} className="flex-1 bg-white text-primary-600 border-2 border-primary-500 px-4 py-2 rounded-xl font-medium hover:bg-primary-50 transition-all duration-200 text-center">
+                    <a href={`/events/${event.id}`} className="flex-1 bg-white text-primary border-2 border-primary-500 px-4 py-2 rounded-xl font-medium hover:bg-primary-50 transition-all duration-200 text-center">
                       Detail
                     </a>
-                    <a href={`/events/${event.id}/register`} className="flex-1 bg-gradient-secondary text-white px-4 py-2 rounded-xl font-medium hover:bg-secondary-600 transition-all duration-200 text-center">
+                    <a href={`/events/${event.id}/register`} className="flex-1 bg-gradient-secondary text-white px-4 py-2 rounded-xl font-medium hover:bg-secondary transition-all duration-200 text-center">
                       Daftar
                     </a>
                   </div>

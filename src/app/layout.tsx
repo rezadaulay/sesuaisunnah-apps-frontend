@@ -29,8 +29,10 @@ export default function RootLayout({
       <body className={`antialiased ${inter.variable}`}>
         <AuthErrorBoundary>
           <AuthProvider>
-            {children}
-            <Navigation />
+            <div className="relative mb-[67px]">
+              {children}
+              <Navigation />
+            </div>
           </AuthProvider>
         </AuthErrorBoundary>
         <Script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" />
